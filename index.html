@@ -226,14 +226,17 @@
                 <!-- 1. 25초 플레이 영상 슬라이드 -->
                 <div class="min-w-full h-full bg-black flex flex-col">
                   <div class="relative flex-1 min-h-0 bg-black flex items-center justify-center">
-                    <video id="slideVideo" class="w-full h-full object-contain" loop playsinline muted>
+                    <video id="slideVideo" class="w-full h-full object-contain cursor-pointer" loop playsinline muted>
                       <source src="./assets/porttower-demo.mp4" type="video/mp4">
                     </video>
-                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                      <button id="videoToggleBtn" class="pointer-events-auto px-3.5 py-1.5 bg-white/90 text-neutral-950 text-xs font-semibold hover:bg-white transition">
-                        <span id="videoStatusText">동영상 재생</span>
-                      </button>
-                    </div>
+                  </div>
+                  <div class="bg-neutral-900 px-3 py-1.5 border-t border-neutral-800 flex items-center gap-3 shrink-0 no-print">
+                    <button id="videoToggleBtn" class="px-2.5 py-1 bg-white text-neutral-950 text-xs font-semibold hover:bg-neutral-200 transition inline-flex items-center gap-1.5 shrink-0">
+                      <i id="videoPlayIcon" class="fa-solid fa-play text-[10px]"></i>
+                      <span id="videoStatusText">재생</span>
+                    </button>
+                    <input id="videoSeekBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="동영상 재생 위치" class="video-seek-bar flex-1" />
+                    <span id="videoTimeText" class="font-mono text-[11px] text-neutral-400 shrink-0">00:00 / 00:00</span>
                   </div>
                   <div class="bg-neutral-950 px-3 py-2 text-xs text-neutral-300 border-t border-neutral-800 flex justify-between items-center shrink-0">
                     <span>[시연 영상 · 25s] 킹 조작 · 스킬(Q/Space/E) · 타워 건설 및 웨이브 방어</span>
@@ -512,7 +515,37 @@
 
     const video = document.getElementById('slideVideo');
     const videoBtn = document.getElementById('videoToggleBtn');
+    const videoPlayIcon = document.getElementById('videoPlayIcon');
     const videoStatusText = document.getElementById('videoStatusText');
+    const videoSeekBar = document.getElementById('videoSeekBar');
+    const videoTimeText = document.getElementById('videoTimeText');
+
+    function formatTime(sec) {
+      if (!sec || isNaN(sec)) return '00:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function syncVideoButton(isPlaying) {
+      if (videoStatusText) videoStatusText.innerText = isPlaying ? '일시정지' : '재생';
+      if (videoPlayIcon) {
+        videoPlayIcon.className = isPlaying
+          ? 'fa-solid fa-pause text-[10px]'
+          : 'fa-solid fa-play text-[10px]';
+      }
+    }
+
+    function toggleVideoPlay() {
+      if (!video) return;
+      if (video.paused) {
+        video.play();
+        syncVideoButton(true);
+      } else {
+        video.pause();
+        syncVideoButton(false);
+      }
+    }
 
     function updateSlide() {
       sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
@@ -520,7 +553,7 @@
 
       if (currentSlide !== 0 && video && !video.paused) {
         video.pause();
-        videoStatusText.innerText = '동영상 재생';
+        syncVideoButton(false);
       }
     }
 
@@ -535,15 +568,31 @@
     });
 
     if (videoBtn && video) {
-      videoBtn.addEventListener('click', () => {
-        if (video.paused) {
-          video.play();
-          videoStatusText.innerText = '일시정지';
-        } else {
-          video.pause();
-          videoStatusText.innerText = '동영상 재생';
+      videoBtn.addEventListener('click', toggleVideoPlay);
+      video.addEventListener('click', toggleVideoPlay);
+
+      video.addEventListener('loadedmetadata', () => {
+        if (videoTimeText) {
+          videoTimeText.innerText = `${formatTime(0)} / ${formatTime(video.duration)}`;
         }
       });
+
+      video.addEventListener('timeupdate', () => {
+        if (!video.duration) return;
+        if (videoSeekBar) {
+          videoSeekBar.value = (video.currentTime / video.duration) * 100;
+        }
+        if (videoTimeText) {
+          videoTimeText.innerText = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
+        }
+      });
+
+      if (videoSeekBar) {
+        videoSeekBar.addEventListener('input', () => {
+          if (!video.duration) return;
+          video.currentTime = (videoSeekBar.value / 100) * video.duration;
+        });
+      }
     }
 
     // 2. 스크롤 네비게이션 동기화
