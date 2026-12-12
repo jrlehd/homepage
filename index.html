@@ -1,506 +1,574 @@
 <!DOCTYPE html>
 <html lang="ko" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>정기동 | Game Developer Portfolio</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        line: '#e5e7eb',
-                        subtle: '#f9fafb'
-                    },
-                    fontFamily: {
-                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'Consolas', 'monospace']
-                    }
-                }
-            }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="정기동의 게임 개발 및 IT·데이터 프로젝트 포트폴리오">
+  <title>정기동 | Game Developer Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Consolas', 'monospace']
+          }
         }
-    </script>
-    <!-- Font Awesome (최소한의 심볼용) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        /* 깔끔한 직각 스타일 및 스크롤바 */
-        * {
-            border-radius: 0px !important;
-        }
-        /* [조정 위치 1] 네비게이션 클릭 시 스크롤이 멈추는 상단 여백
-           * 1rem = 16px 기준입니다.
-           * 1rem보다 작게 하려면 px 단위로 직접 지정하시면 편리합니다 (예: 0px, 8px, 12px 등). */
-        html {
-            scroll-padding-top: 0px;
-        }
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #ffffff;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #d1d5db;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #9ca3af;
-        }
-        /* 인쇄 최적화 */
-        @media print {
-            .no-print { display: none !important; }
-            body { background: white; color: black; }
-        }
-    </style>
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="./style.css">
 </head>
-<body class="bg-white text-neutral-900 font-sans min-h-screen selection:bg-neutral-900 selection:text-white antialiased">
-
-    <!-- 최상단 헤더 -->
-    <header class="border-b border-neutral-200">
-        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-            <div class="flex items-center space-x-4">
-                <a href="#" class="text-xl font-bold tracking-tight text-neutral-950">gidong.</a>
-                <span class="text-xs tracking-wider text-neutral-400 font-medium uppercase hidden sm:inline">DEVELOPER PORTFOLIO / RESUME</span>
-            </div>
-            
-            <div class="flex items-center space-x-3 no-print">
-                <button onclick="window.print()" class="px-3 py-1.5 border border-neutral-300 hover:border-neutral-900 text-xs text-neutral-700 hover:text-neutral-950 transition-colors flex items-center gap-1.5">
-                    <i class="fa-solid fa-print text-[11px]"></i>
-                    <span>인쇄 / PDF 저장</span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- 메인 컨테이너 -->
-    <main class="max-w-5xl mx-auto px-6 pt-12 pb-24">
-        
-        <!-- 프로필 & 소개 섹션 (첨부 이미지 형태) -->
-        <section class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start pb-12">
-            <!-- 좌측: 인적사항 및 소개글 -->
-            <div class="md:col-span-8 space-y-6">
-                <div class="text-xs font-semibold tracking-wider text-neutral-500 uppercase">
-                    GAME CLIENT · UNITY · ENGINE PROGRAMMING
-                </div>
-
-                <div class="space-y-1">
-                    <h1 class="text-3xl sm:text-4xl font-extrabold text-neutral-950 tracking-tight flex items-baseline gap-3">
-                        정기동
-                        <span class="text-base sm:text-lg font-normal text-neutral-400 tracking-normal">Jung Gidong</span>
-                    </h1>
-                </div>
-
-                <div class="space-y-2 pt-2">
-                    <h2 class="text-xl sm:text-2xl font-bold text-neutral-900 leading-snug">
-                        플레이어에게 깊은 몰입감을 전달하며,<br />
-                        끝까지 집요하게 완성하는 게임 개발자.
-                    </h2>
-                    <p class="text-neutral-600 text-sm sm:text-base leading-relaxed pt-1">
-                        Unity C# 기반의 클라이언트 개발과 물리·로직 최적화에 집중합니다.<br class="hidden sm:inline" />
-                        파이프라인 자동화와 데이터 무결성을 검증하며 견고한 게임 시스템을 구축합니다.
-                    </p>
-                </div>
-
-                <!-- 이메일 & 빠른 링크 -->
-                <div class="pt-1 flex flex-wrap items-center gap-4 text-xs sm:text-sm">
-                    <a href="mailto:kantjgd@gmail.com" class="text-neutral-900 font-medium hover:underline flex items-center gap-1">
-                        <span>kantjgd@gmail.com</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                    </a>
-                    <span class="text-neutral-300">|</span>
-                    <a href="https://github.com/jrlehd" target="_blank" rel="noopener noreferrer" class="text-neutral-700 hover:text-neutral-950 flex items-center gap-1">
-                        <i class="fa-brands fa-github text-sm"></i>
-                        <span>github.com/jrlehd</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                    </a>
-                </div>
-
-                <!-- 키워드 태그 -->
-                <div class="flex flex-wrap gap-2 pt-2">
-                    <span class="px-2.5 py-1 text-xs border border-neutral-200 text-neutral-600 bg-neutral-50">클라이언트 최적화</span>
-                    <span class="px-2.5 py-1 text-xs border border-neutral-200 text-neutral-600 bg-neutral-50">Unity URP</span>
-                    <span class="px-2.5 py-1 text-xs border border-neutral-200 text-neutral-600 bg-neutral-50">데이터 파이프라인</span>
-                    <span class="px-2.5 py-1 text-xs border border-neutral-200 text-neutral-600 bg-neutral-50">2개월 완성 스프린트</span>
-                </div>
-            </div>
-
-            <!-- 우측: 프로필 이미지 (직각, 모노톤 스타일) -->
-            <div class="md:col-span-4 flex justify-start md:justify-end">
-                <div class="w-48 sm:w-56 aspect-[3/4] border border-neutral-200 bg-neutral-100 overflow-hidden shadow-sm">
-                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" 
-                         alt="정기동 프로필 사진" 
-                         class="w-full h-full object-cover grayscale contrast-125" />
-                </div>
-            </div>
-        </section>
-
-        <!-- 네비게이션 탭 바 (설명 밑 하단에 위치, 첨부 이미지 구조) -->
-        <nav class="sticky top-0 bg-white/95 backdrop-blur-sm z-40 border-y border-neutral-200 py-3.5 mb-14 no-print">
-            <div class="flex items-center justify-between text-xs sm:text-sm">
-                <div class="flex items-center space-x-6 sm:space-x-8 font-medium">
-                    <a href="#about" class="nav-link text-neutral-500 hover:text-neutral-950 transition-colors py-1 inline-block" data-target="about">자기소개</a>
-                    <a href="#project" class="nav-link text-neutral-500 hover:text-neutral-950 transition-colors py-1 inline-block" data-target="project">프로젝트</a>
-                    <a href="#skills" class="nav-link text-neutral-500 hover:text-neutral-950 transition-colors py-1 inline-block" data-target="skills">기술</a>
-                    <a href="#education" class="nav-link text-neutral-500 hover:text-neutral-950 transition-colors py-1 inline-block" data-target="education">교육</a>
-                </div>
-                <div class="text-xs text-neutral-400 hidden sm:block">
-                    경험으로 설명합니다.
-                </div>
-            </div>
-        </nav>
-
-        <!-- 섹션 00: 자기소개 (이미지 구조: 좌측 소제목+설명문구 / 우측 본문) -->
-        <section id="about" class="grid grid-cols-1 md:grid-cols-12 gap-8 pt-20 pb-16 border-b border-neutral-200">
-            <div class="md:col-span-4 space-y-3">
-                <span class="text-xs text-neutral-400 font-mono tracking-wider">00 / ABOUT ME</span>
-                <h3 class="text-2xl font-extrabold text-neutral-950">자기소개</h3>
-                <p class="text-xs sm:text-sm text-neutral-500 leading-relaxed pt-2">
-                    문제를 이해하고,<br />
-                    사용할 수 있는 결과물로.
-                </p>
-            </div>
-            <div class="md:col-span-8 text-sm text-neutral-700 leading-relaxed space-y-4">
-                <p>
-                    직접 만든 게임과 기능을 사용자에게 전달하고 피드백을 기반으로 개선해 나가는 과정에서 가장 큰 보람을 느끼는 클라이언트 프로그래머 <strong>정기동</strong>입니다. Unity C# 기반의 엔진 프로그래밍과 코어 게임플레이 로직 구현에 집중하고 있으며, 기획 의도가 플레이어의 화면에 부드럽게 구현되도록 최적화와 아키텍처에 깊은 관심을 쏟고 있습니다.
-                </p>
-                <p>
-                    낯선 기술적 장애물이나 프레임 드랍 문제를 만나면 프로파일러와 원인 분석을 통해 문제를 정의하고 해결 방향을 설계합니다. 2개월의 스프린트 동안 대규모 전투 시 가비지 컬렉션 부하를 0%로 통제하는 제네릭 오브젝트 풀러를 구축하고, 기획 데이터 파이프라인 자동화 및 세이브 데이터 무결성을 보장하는 SQL 트랜잭션을 적용했습니다.
-                </p>
-            </div>
-        </section>
-
-        <!-- 섹션 01: 프로젝트 (이미지 구조: 좌측 소제목+설명 / 우측 프로젝트 상세+슬라이더) -->
-        <section id="project" class="grid grid-cols-1 md:grid-cols-12 gap-8 pt-16 pb-16 border-b border-neutral-200">
-            <div class="md:col-span-4 space-y-3">
-                <span class="text-xs text-neutral-400 font-mono tracking-wider">01 / WORK</span>
-                <h3 class="text-2xl font-extrabold text-neutral-950">프로젝트</h3>
-                <p class="text-xs sm:text-sm text-neutral-500 leading-relaxed pt-2">
-                    직접 만든 프로젝트와<br />
-                    해결해 온 문제들.
-                </p>
-            </div>
-
-            <div class="md:col-span-8 space-y-8">
-                <!-- 프로젝트 헤더 -->
-                <div class="space-y-2 border-b border-neutral-100 pb-4">
-                    <div class="flex items-center justify-between text-xs font-mono text-neutral-400">
-                        <span>01 / Action RPG · Client</span>
-                        <span>2026.07 — 현재 (개발 기간 2개월)</span>
-                    </div>
-                    <div class="flex items-baseline justify-between pt-1">
-                        <h4 class="text-2xl font-bold text-neutral-950 tracking-tight">Project Aetheria</h4>
-                        <a href="https://github.com/jrlehd" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1">
-                            <span>GitHub 바로가기</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                        </a>
-                    </div>
-                    <p class="text-xs sm:text-sm text-neutral-500">
-                        대표 프로젝트 · 액션 RPG 핵심 전투 및 SQLite 기반 인벤토리 시스템
-                    </p>
-                    <div class="text-xs text-neutral-600 font-medium pt-1">
-                        1인 개발 (기획·프로토타이핑·클라이언트 로직·최적화)
-                    </div>
-                </div>
-
-                <!-- 메인 미디어 슬라이더 (비디오 1개 + 스크린샷 3개) -->
-                <div class="space-y-2">
-                    <div class="flex items-center justify-between text-xs">
-                        <span class="text-neutral-500">인게임 시연 미디어 (동영상 및 스냅샷)</span>
-                        <div class="flex items-center space-x-2">
-                            <button id="prevBtn" class="px-2.5 py-1 border border-neutral-300 hover:border-neutral-900 text-neutral-700 hover:text-neutral-950 transition">이전</button>
-                            <span id="slideCounter" class="px-1 text-neutral-500 font-mono text-xs">1 / 4</span>
-                            <button id="nextBtn" class="px-2.5 py-1 border border-neutral-300 hover:border-neutral-900 text-neutral-700 hover:text-neutral-950 transition">다음</button>
-                        </div>
-                    </div>
-
-                    <div class="border border-neutral-200 bg-neutral-950 relative overflow-hidden">
-                        <div id="sliderTrack" class="flex transition-transform duration-300 ease-in-out aspect-video">
-                            <!-- 1. 비디오 슬라이드 -->
-                            <div class="min-w-full h-full relative bg-black flex items-center justify-center">
-                                <video id="slideVideo" class="w-full h-full object-cover" loop playsinline muted>
-                                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
-                                </video>
-                                <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
-                                    <button id="videoToggleBtn" class="px-3.5 py-1.5 bg-white text-neutral-950 text-xs font-semibold hover:bg-neutral-200 transition">
-                                        <span id="videoStatusText">동영상 재생 / 일시정지</span>
-                                    </button>
-                                </div>
-                                <div class="absolute bottom-0 left-0 right-0 bg-neutral-950/80 px-3 py-2 text-xs text-neutral-300 border-t border-neutral-800 flex justify-between items-center">
-                                    <span>[비디오] 보스 전투 시퀀스 및 이펙트 최적화 시연</span>
-                                    <span class="font-mono text-neutral-400">VIDEO 01</span>
-                                </div>
-                            </div>
-
-                            <!-- 2. 스크린샷 1 -->
-                            <div class="min-w-full h-full relative bg-neutral-900">
-                                <img src="https://placehold.co/1280x720/171717/ffffff?text=Screenshot+01:+Dungeon+Scene" alt="던전 스크린샷" class="w-full h-full object-cover" />
-                                <div class="absolute bottom-0 left-0 right-0 bg-neutral-950/80 px-3 py-2 text-xs text-neutral-300 border-t border-neutral-800 flex justify-between items-center">
-                                    <span>[스크린샷 1] Unity URP 커스텀 쉐이더 및 던전 환경</span>
-                                    <span class="font-mono text-neutral-400">IMG 01</span>
-                                </div>
-                            </div>
-
-                            <!-- 3. 스크린샷 2 -->
-                            <div class="min-w-full h-full relative bg-neutral-900">
-                                <img src="https://placehold.co/1280x720/262626/ffffff?text=Screenshot+02:+Skill+Tree+UI" alt="스킬 트리 UI 스크린샷" class="w-full h-full object-cover" />
-                                <div class="absolute bottom-0 left-0 right-0 bg-neutral-950/80 px-3 py-2 text-xs text-neutral-300 border-t border-neutral-800 flex justify-between items-center">
-                                    <span>[스크린샷 2] 노드 기반 스킬 트리 & ScriptableObject 데이터 바인딩</span>
-                                    <span class="font-mono text-neutral-400">IMG 02</span>
-                                </div>
-                            </div>
-
-                            <!-- 4. 스크린샷 3 -->
-                            <div class="min-w-full h-full relative bg-neutral-900">
-                                <img src="https://placehold.co/1280x720/404040/ffffff?text=Screenshot+03:+Inventory+DB" alt="인벤토리 DB 스크린샷" class="w-full h-full object-cover" />
-                                <div class="absolute bottom-0 left-0 right-0 bg-neutral-950/80 px-3 py-2 text-xs text-neutral-300 border-t border-neutral-800 flex justify-between items-center">
-                                    <span>[스크린샷 3] SQLite 인벤토리 트랜잭션 및 아이템 드래그 드롭</span>
-                                    <span class="font-mono text-neutral-400">IMG 03</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 프로젝트 요약 및 불릿 포인트 성과 (핵심 구현 & 해결 문제) -->
-                <div class="space-y-4 text-xs sm:text-sm text-neutral-700 leading-relaxed pt-2">
-                    <p class="font-medium text-neutral-900 text-sm sm:text-base">
-                        2개월 집중 개발 스프린트를 통해 완성된 액션 RPG 프로젝트로, 단순 프로토타입을 넘어 프레임 방어 및 데이터 무결성 구조를 검증했습니다.
-                    </p>
-                    <ul class="space-y-3 text-neutral-600 list-disc list-inside">
-                        <li>
-                            <strong class="text-neutral-900">오브젝트 풀링 & GC Alloc 0% 달성</strong>
-                            <p class="pl-4 pt-1 text-neutral-500">반복 생성되는 탄환, 투사체 및 타격 파티클에 제네릭 풀러(<code class="font-mono text-xs">GenericObjectPool&lt;T&gt;</code>)를 적용하여 전투 도중 가비지 컬렉터(GC) 스파이크 및 프레임 드랍을 원천 차단했습니다.</p>
-                        </li>
-                        <li>
-                            <strong class="text-neutral-900">FSM 기반 적 AI 상태 패턴 분리</strong>
-                            <p class="pl-4 pt-1 text-neutral-500">Idle / Chase / Attack / Hit 등 각 행동 단위를 독립적인 상태 클래스로 추상화하여, 기존 switch-case 구조의 복잡도를 제거하고 신규 패턴 몬스터 추가 공수를 40% 이상 단축했습니다.</p>
-                        </li>
-                        <li>
-                            <strong class="text-neutral-900">Python 데이터 파이프라인 자동화</strong>
-                            <p class="pl-4 pt-1 text-neutral-500">기획자가 작성한 몬스터 스탯 및 아이템 엑셀/CSV 데이터를 빌드 시 자동으로 Unity ScriptableObject 에셋 및 SQLite 데이터베이스 스키마로 변환하는 스크립트를 제작했습니다.</p>
-                        </li>
-                        <li>
-                            <strong class="text-neutral-900">SQL 트랜잭션 무결성 보장</strong>
-                            <p class="pl-4 pt-1 text-neutral-500">아이템 구매, 인벤토리 이동, 장비 강화 등 다중 쿼리 연산에 SQLite ACID 트랜잭션 처리를 적용하여 연산 중 강제 종료가 발생하더라도 데이터 오염 없이 안전하게 롤백되도록 구현했습니다.</p>
-                        </li>
-                    </ul>
-
-                    <!-- 스택 뱃지 -->
-                    <div class="flex flex-wrap gap-1.5 pt-2">
-                        <span class="px-2 py-0.5 text-xs bg-neutral-100 text-neutral-700">Unity (URP 2022.3)</span>
-                        <span class="px-2 py-0.5 text-xs bg-neutral-100 text-neutral-700">C#</span>
-                        <span class="px-2 py-0.5 text-xs bg-neutral-100 text-neutral-700">Python</span>
-                        <span class="px-2 py-0.5 text-xs bg-neutral-100 text-neutral-700">SQL / SQLite</span>
-                        <span class="px-2 py-0.5 text-xs bg-neutral-100 text-neutral-700">Git / GitHub</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 섹션 02: 기술 (첨부 이미지 레퍼런스 스타일: 순수 사용 가능한 기술 테이블) -->
-        <section id="skills" class="grid grid-cols-1 md:grid-cols-12 gap-8 pt-16 pb-16 border-b border-neutral-200">
-            <div class="md:col-span-4 space-y-3">
-                <span class="text-xs text-neutral-400 font-mono tracking-wider">02 / TOOLKIT</span>
-                <h3 class="text-2xl font-extrabold text-neutral-950">기술</h3>
-                <p class="text-xs sm:text-sm text-neutral-500 leading-relaxed pt-2">
-                    프로젝트에서 사용한 도구와<br />
-                    실무에서 다룰 수 있는 기술 스택.
-                </p>
-            </div>
-
-            <div class="md:col-span-8">
-                <!-- 기술 스택 가로선 테이블 (레퍼런스 이미지 포맷) -->
-                <div class="border-t border-neutral-200 divide-y divide-neutral-200 text-xs sm:text-sm">
-                    <div class="grid grid-cols-1 sm:grid-cols-12 py-4">
-                        <span class="sm:col-span-4 font-semibold text-neutral-900">Game Engine</span>
-                        <span class="sm:col-span-8 text-neutral-600 font-mono text-xs sm:text-sm mt-1 sm:mt-0">Unity (2022.3 LTS) · URP (Universal Render Pipeline) · Cinemachine</span>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-12 py-4">
-                        <span class="sm:col-span-4 font-semibold text-neutral-900">Languages</span>
-                        <span class="sm:col-span-8 text-neutral-600 font-mono text-xs sm:text-sm mt-1 sm:mt-0">C# (.NET Core / CLR) · Python 3.x · SQL</span>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-12 py-4">
-                        <span class="sm:col-span-4 font-semibold text-neutral-900">Database & Data</span>
-                        <span class="sm:col-span-8 text-neutral-600 font-mono text-xs sm:text-sm mt-1 sm:mt-0">SQLite · ScriptableObject · JSON / CSV Data Parsing</span>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-12 py-4">
-                        <span class="sm:col-span-4 font-semibold text-neutral-900">Optimization & Tools</span>
-                        <span class="sm:col-span-8 text-neutral-600 font-mono text-xs sm:text-sm mt-1 sm:mt-0">Unity Profiler · Memory Profiler · Frame Debugger · Object Pooling</span>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-12 py-4">
-                        <span class="sm:col-span-4 font-semibold text-neutral-900">VCS & Collaboration</span>
-                        <span class="sm:col-span-8 text-neutral-600 font-mono text-xs sm:text-sm mt-1 sm:mt-0">Git · GitHub · Git LFS · Visual Studio 2022 · Notion</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 섹션 03: 교육 (첨부 이미지의 04 / LEARNING 형태 준수) -->
-        <section id="education" class="grid grid-cols-1 md:grid-cols-12 gap-8 pt-16 pb-12">
-            <div class="md:col-span-4 space-y-3">
-                <span class="text-xs text-neutral-400 font-mono tracking-wider">03 / LEARNING</span>
-                <h3 class="text-2xl font-extrabold text-neutral-950">교육</h3>
-                <p class="text-xs sm:text-sm text-neutral-500 leading-relaxed pt-2">
-                    배우고, 적용하고,<br />
-                    확장하기.
-                </p>
-            </div>
-
-            <div class="md:col-span-8 space-y-8 text-xs sm:text-sm">
-                <!-- 교육 1 -->
-                <div class="space-y-1.5">
-                    <span class="text-xs font-mono text-neutral-400">2021 — 2025</span>
-                    <h4 class="text-base font-bold text-neutral-950">컴퓨터공학 / 소프트웨어 전공</h4>
-                    <p class="text-neutral-600">학사 졸업 (자료구조, 알고리즘, 컴퓨터 그래픽스, 운영체제 이수)</p>
-                </div>
-
-                <!-- 교육 2 -->
-                <div class="space-y-1.5 border-t border-neutral-100 pt-6">
-                    <span class="text-xs font-mono text-neutral-400">2026.01 — 2026.06</span>
-                    <h4 class="text-base font-bold text-neutral-950">Unity 게임 클라이언트 프로그래밍 과정</h4>
-                    <p class="text-neutral-600">엔진 내부 아키텍처 이해, 렌더링 파이프라인(URP), 3D 수학 및 물리 시뮬레이션 프로젝트 수행</p>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- 하단 푸터 -->
-    <footer class="border-t border-neutral-200 py-8 text-center text-xs text-neutral-400">
-        <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span>© 2026 정기동 (Jung Gidong). All rights reserved.</span>
-            <div class="flex items-center space-x-4">
-                <a href="mailto:kantjgd@gmail.com" class="hover:text-neutral-700">Email</a>
-                <span>/</span>
-                <a href="https://github.com/jrlehd" target="_blank" class="hover:text-neutral-700">GitHub</a>
-                <span>/</span>
-                <a href="#" class="hover:text-neutral-700">Top ↑</a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- 복사 완료 알림 레이블 -->
-    <div id="copyNotification" class="fixed bottom-6 right-6 z-50 bg-neutral-950 text-white text-xs px-4 py-2 border border-neutral-800 transition-opacity duration-200 opacity-0 pointer-events-none">
-        복사되었습니다.
+<body class="bg-white text-neutral-900 font-sans min-h-screen selection:bg-neutral-900 selection:text-white">
+  <header class="border-b border-neutral-200">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="text-xl font-bold tracking-tight">gidong.</a>
+      <div class="flex items-center gap-3 no-print">
+        <span class="text-xs text-neutral-400 hidden sm:inline">DEVELOPER PORTFOLIO</span>
+        <button onclick="window.print()" class="px-3 py-1.5 border border-neutral-300 hover:border-neutral-900 text-xs flex items-center gap-2">
+          <i class="fa-solid fa-print"></i><span>인쇄 / PDF 저장</span>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <!-- 스크립트: 슬라이더, 비디오, 클립보드, 스크롤스파이 -->
-    <script>
-        // 새로고침 시 항상 최상단으로 이동
-        if ('scrollRestoration' in history) {
-            history.scrollRestoration = 'manual';
+  <main class="max-w-5xl mx-auto px-6 pt-12 pb-24">
+    <!-- Profile -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start pb-12">
+      <div class="md:col-span-8 space-y-6">
+        <div class="text-xs font-semibold tracking-wider text-neutral-500 uppercase">GAME DEVELOPMENT · UNITY · C# · IT &amp; DATA</div>
+        <div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">정기동 <span class="text-base sm:text-lg font-normal text-neutral-400">Jung Gidong</span></h1>
+        </div>
+        <div class="space-y-3 pt-2">
+          <h2 class="text-xl sm:text-2xl font-bold leading-snug">
+            새로운 기술을 배우고,<br>사용자의 문제를 실제 결과물로 해결합니다.
+          </h2>
+          <p class="text-neutral-600 text-sm sm:text-base leading-relaxed">
+            경영정보시스템 전공을 바탕으로 데이터와 IT를 활용한 문제 해결을 경험했습니다.
+            현재 Unity 프레임워크와 C#을 중심으로 게임 개발을 학습하며, 서비스 구축과 데이터 분석 경험을 개발 역량으로 확장하고 있습니다.
+          </p>
+        </div>
+        <div class="text-xs sm:text-sm text-neutral-600 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <a href="mailto:kantjgd@gmail.com" class="text-neutral-900 font-medium hover:underline inline-flex items-center gap-1.5">
+            <i class="fa-regular fa-envelope"></i>
+            <span>kantjgd@gmail.com</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+          <span class="text-neutral-300">|</span>
+          <a href="https://github.com/jrlehd" target="_blank" rel="noopener noreferrer" class="text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1.5">
+            <i class="fa-brands fa-github"></i>
+            <span>github.com/jrlehd</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <span class="px-2.5 py-1 text-xs border border-neutral-200 bg-neutral-50 text-neutral-600">Unity / C# 학습</span>
+          <span class="px-2.5 py-1 text-xs border border-neutral-200 bg-neutral-50 text-neutral-600">웹 서비스 구축</span>
+          <span class="px-2.5 py-1 text-xs border border-neutral-200 bg-neutral-50 text-neutral-600">Python / SQL</span>
+          <span class="px-2.5 py-1 text-xs border border-neutral-200 bg-neutral-50 text-neutral-600">사용자 중심 문제 해결</span>
+          <span class="px-2.5 py-1 text-xs border border-neutral-200 bg-neutral-50 text-neutral-600">AI 도구 활용</span>
+        </div>
+      </div>
+      <div class="md:col-span-4 flex md:justify-end">
+        <div class="w-40 sm:w-48 aspect-[3/4] border border-neutral-200 bg-neutral-100 flex items-center justify-center">
+          <div class="text-center">
+            <div class="text-5xl font-light tracking-tight text-neutral-400">GD</div>
+            <div class="text-[10px] tracking-[0.25em] text-neutral-400 mt-3">PORTFOLIO</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="sticky top-0 bg-white/95 backdrop-blur-sm z-40 border-y border-neutral-200 py-3 mb-12 no-print">
+      <div class="flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm font-medium">
+        <a href="#about" class="nav-link text-neutral-500 hover:text-neutral-950 pb-1" data-target="about">자기소개</a>
+        <a href="#experience" class="nav-link text-neutral-500 hover:text-neutral-950 pb-1" data-target="experience">경력</a>
+        <a href="#project" class="nav-link text-neutral-500 hover:text-neutral-950 pb-1" data-target="project">프로젝트</a>
+        <a href="#skills" class="nav-link text-neutral-500 hover:text-neutral-950 pb-1" data-target="skills">기술</a>
+        <a href="#education" class="nav-link text-neutral-500 hover:text-neutral-950 pb-1" data-target="education">교육 및 활동</a>
+      </div>
+    </nav>
+
+    <!-- About -->
+    <section id="about" class="grid grid-cols-1 md:grid-cols-12 gap-8 pt-10 pb-14 border-b border-neutral-200">
+      <div class="md:col-span-4 space-y-3">
+        <span class="text-xs text-neutral-400 font-mono">00 / ABOUT ME</span>
+        <h3 class="text-2xl font-extrabold">자기소개</h3>
+        <p class="text-xs sm:text-sm text-neutral-500 leading-relaxed">배우는 데서 멈추지 않고,<br>직접 적용하며 완성하는 사람.</p>
+      </div>
+      <div class="md:col-span-8 text-sm text-neutral-700 leading-7 space-y-4">
+        <p>
+          저는 새로운 환경에서 문제를 발견하고, 필요한 기술을 스스로 익혀 실제 결과물로 연결하는 사람입니다.
+          경영정보시스템을 전공하며 비즈니스와 IT의 접점을 공부했고, SQL 데이터베이스 구축과 데이터 분석,
+          비즈니스 모델 분석을 경험했습니다. 전공과 실무를 통해 기술은 그 자체보다 실제 사용자의 문제를
+          해결하는 데 활용될 때 가치가 있다는 관점을 갖게 되었습니다.
+        </p>
+        <p>
+          큐라엘에서는 홈페이지와 온라인 쇼핑몰을 직접 구축·관리하고, 고객 구매 데이터를 정리해 고객관리
+          프로세스를 기획했습니다. 익숙하지 않은 업무도 필요한 내용을 찾아 학습하고, AI 도구를 활용해
+          HTML·CSS 코드를 작성한 뒤 직접 적용하고 오류를 수정하는 방식으로 진행했습니다.
+          이 과정에서 구현 이후 실제 사용 환경을 확인하고 개선하는 태도의 중요성을 배웠습니다.
+        </p>
+        <p>
+          현재는 게임 개발 분야로 관심과 역량을 확장하고 있습니다. 서울북부기술교육원에서 Unity 프레임워크,
+          C#, UXML 및 UCSS 활용법을 학습하며 게임의 구성 요소와 구현 과정을 익히고 있습니다.
+          유저로서 게임을 경험해 온 시각에 서비스 구축과 문제 해결 경험을 더해, 꾸준히 배우고 성장하는
+          게임 개발자가 되는 것을 목표로 합니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="grid grid-cols-1 md:grid-cols-12 gap-8 pt-14 pb-14 border-b border-neutral-200">
+      <div class="md:col-span-4 space-y-3">
+        <span class="text-xs text-neutral-400 font-mono">01 / EXPERIENCE</span>
+        <h3 class="text-2xl font-extrabold">경력</h3>
+        <p class="text-xs sm:text-sm text-neutral-500 leading-relaxed">실무에서 맡은 역할과<br>문제를 해결한 경험.</p>
+      </div>
+      <div class="md:col-span-8 space-y-9">
+        <article class="space-y-2">
+          <div class="flex flex-wrap justify-between gap-2 text-xs text-neutral-400 font-mono">
+            <span>큐라엘 (Curael) · 웹사이트 / 쇼핑몰 운영 및 데이터 관리</span>
+            <span>2025.06 — 2025.11</span>
+          </div>
+          <h4 class="text-lg font-bold">주식회사 큐라엘</h4>
+          <p class="text-sm text-neutral-600 leading-6">
+            회사 홈페이지와 온라인 쇼핑몰을 구축하고 운영하며, 고객 데이터 정리와 분석 업무를 담당했습니다.
+            기존 업무 매뉴얼이나 참고할 수 있는 사례가 충분하지 않은 상황에서 필요한 기능과 작업 방식을
+            직접 조사하고 적용했습니다.
+          </p>
+          <ul class="list-disc list-inside text-sm text-neutral-600 space-y-1.5 leading-6">
+            <li>홈페이지 및 쇼핑몰의 페이지 구성, 콘텐츠 반영, 기능 수정과 운영 관리</li>
+            <li>HTML·CSS 기반 화면 구현에 AI 도구를 보조적으로 활용하고, 생성된 코드를 직접 테스트·수정</li>
+            <li>고객 구매 금액·빈도·최근 구매 시점 등을 기준으로 데이터를 정리하고 고객 특성 파악</li>
+            <li>VIP 고객 관리 제도와 장기 미구매 고객 대상 재방문 유도 프로세스 기획</li>
+            <li>모바일 사용성과 버튼 동선 등 이용 과정의 불편 요소를 확인하고 사용자 관점에서 개선</li>
+          </ul>
+        </article>
+
+        <div class="border-t border-neutral-100"></div>
+
+        <article class="space-y-2">
+          <div class="flex flex-wrap justify-between gap-2 text-xs text-neutral-400 font-mono">
+            <span>더원테크 · 인턴</span>
+            <span>2023.06 — 2023.07 (약 2개월)</span>
+          </div>
+          <h4 class="text-lg font-bold">더원테크 (The One Tech)</h4>
+          <p class="text-sm text-neutral-600 leading-6">
+            대학 재학 중 방학 기간에 실무 경험을 쌓기 위해 인턴으로 근무하며 국가 연구개발 과제 지원 업무를 수행했습니다.
+            화재 예방 관련 AI 시스템 연구개발 제안 업무를 지원하면서 데이터 정리와 분석, 시각화 및 문서 작업을 경험했습니다.
+          </p>
+          <ul class="list-disc list-inside text-sm text-neutral-600 space-y-1.5 leading-6">
+            <li>SQL을 활용한 데이터 조회·정리 및 분석 지원</li>
+            <li>QGIS를 활용한 데이터 기반 지도 시각화</li>
+            <li>국가 R&amp;D 과제 제안 관련 자료 조사 및 발표·제안 문서 작성 지원</li>
+          </ul>
+        </article>
+
+        <div class="border-t border-neutral-100"></div>
+
+        <article class="space-y-2">
+          <div class="flex flex-wrap justify-between gap-2 text-xs text-neutral-400 font-mono">
+            <span>메디오피스 (Medioffice) · 행사 운영 지원</span>
+            <span>2020.06 — 2020.12</span>
+          </div>
+          <h4 class="text-lg font-bold">메디오피스 (Medioffice)</h4>
+          <p class="text-sm text-neutral-600 leading-6">
+            국내외 연사와의 커뮤니케이션, 학술 행사 및 컨퍼런스 운영 행정, 행사 지출 내역 관리 등을 지원했습니다.
+            Microsoft Office 도구를 활용해 행사 관련 자료와 비용 정보를 정리하고 운영 업무를 보조했습니다.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="project" class="grid grid-cols-1 md:grid-cols-12 gap-8 pt-14 pb-14 border-b border-neutral-200">
+      <div class="md:col-span-4 space-y-3">
+        <span class="text-xs text-neutral-400 font-mono">02 / PROJECTS</span>
+        <h3 class="text-2xl font-extrabold">프로젝트</h3>
+        <p class="text-xs sm:text-sm text-neutral-500 leading-relaxed">직접 참여하고 구현한<br>게임 개발 및 IT 프로젝트.</p>
+      </div>
+
+      <div class="md:col-span-8 space-y-10">
+        <!-- Project 01: Chess Tower Defense : King's Counterattack (최상단 배치 + 미디어 슬라이더) -->
+        <article class="space-y-5">
+          <div class="space-y-2">
+            <div class="flex flex-wrap justify-between gap-2 text-xs text-neutral-400 font-mono">
+              <span>01 / Game Development · Unity 2D</span>
+              <span>서울북부기술교육원 과정 · 1인 개발</span>
+            </div>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h4 class="text-xl font-bold text-neutral-950">Chess Tower Defense : King's Counterattack</h4>
+              <a href="https://github.com/jrlehd/PortTower" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1">
+                <span>GitHub</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+            <p class="text-sm text-neutral-600 leading-6">
+              체스 기물 타워를 건설하고 킹(플레이어)을 직접 조작해 스킬과 증강을 조합하는 2D 타워 디펜스 게임입니다.
+              기획부터 Unity 클라이언트 로직, UI Toolkit 기반 HUD, AI 활용 자체 에셋 제작 및 밸런스 디버그 툴까지 1인으로 구현했습니다.
+            </p>
+          </div>
+
+          <!-- 미디어 슬라이더 (25초 시연 영상 1개 + 스크린샷 3장) -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-neutral-500">인게임 시연 미디어 (25초 플레이 영상 및 스크린샷)</span>
+              <div class="flex items-center space-x-2 no-print">
+                <button id="prevBtn" class="px-2.5 py-1 border border-neutral-300 hover:border-neutral-900 text-neutral-700 hover:text-neutral-950 transition">이전</button>
+                <span id="slideCounter" class="px-1 text-neutral-500 font-mono text-xs">1 / 4</span>
+                <button id="nextBtn" class="px-2.5 py-1 border border-neutral-300 hover:border-neutral-900 text-neutral-700 hover:text-neutral-950 transition">다음</button>
+              </div>
+            </div>
+
+            <div class="border border-neutral-200 bg-neutral-950 relative overflow-hidden">
+              <div id="sliderTrack" class="flex transition-transform duration-300 ease-in-out aspect-video">
+                <!-- 1. 25초 플레이 영상 슬라이드 -->
+                <div class="min-w-full h-full relative bg-black flex items-center justify-center">
+                  <!-- TODO: 준비한 25초 영상 파일 경로로 src를 교체하세요 -->
+                  <video id="slideVideo" class="w-full h-full object-cover" loop playsinline muted>
+                    <source src="./assets/porttower-demo.mp4" type="video/mp4">
+                  </video>
+                  <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+                    <button id="videoToggleBtn" class="px-3.5 py-1.5 bg-white text-neutral-950 text-xs font-semibold hover:bg-neutral-200 transition">
+                      <span id="videoStatusText">동영상 재생</span>
+                    </button>
+                  </div>
+                  <div class="absolute bottom-0 left-0 right-0 bg-neutral-950/80 px-3 py-2 text-xs text-neutral-300 border-t border-neutral-800 flex justify-between items-center">
+                    <span>[시연 영상 · 25s] 킹 조작 · 스킬(Q/Space/E) · 타워 건설 및 웨이브 방어</span>
+                    <span class="font-mono text-neutral-400">VIDEO 01</span>
+                  </div>
+                </div>
+
+                <!-- 2. 스크린샷 1 -->
+                <div class="min-w-full h-full relative bg-neutral-900">
+                  <img src="./assets/screenshot-01.png" alt="인게임 전투 및 HUD 스크린샷" class="w-full h-full object-cover" />
+                  <div class="absolute bottom-0 left-0 right-0 bg-neutral-950/80 px-3 py-2 text-xs text-neutral-300 border-t border-neutral-800 flex justify-between items-center">
+                    <span>[스크린샷 1] UI Toolkit(UXML/USS) 기반 튜토리얼 · 스킬 HUD · 타워 배치</span>
+                    <span class="font-mono text-neutral-400">IMG 01</span>
+                  </div>
+                </div>
+
+                <!-- 3. 스크린샷 2 -->
+                <div class="min-w-full h-full relative bg-neutral-900">
+                  <img src="./assets/screenshot-02.png" alt="체스 증강 선택 UI 스크린샷" class="w-full h-full object-cover" />
+                  <div class="absolute bottom-0 left-0 right-0 bg-neutral-950/80 px-3 py-2 text-xs text-neutral-300 border-t border-neutral-800 flex justify-between items-center">
+                    <span>[스크린샷 2] 스테이지 클리어 체스 증강(캐슬링·앙파상·퀸스 갬빗) 선택 UI</span>
+                    <span class="font-mono text-neutral-400">IMG 02</span>
+                  </div>
+                </div>
+
+                <!-- 4. 스크린샷 3 -->
+                <div class="min-w-full h-full relative bg-neutral-900">
+                  <img src="./assets/screenshot-03.png" alt="타이틀 및 디버그 밸런스 툴 스크린샷" class="w-full h-full object-cover" />
+                  <div class="absolute bottom-0 left-0 right-0 bg-neutral-950/80 px-3 py-2 text-xs text-neutral-300 border-t border-neutral-800 flex justify-between items-center">
+                    <span>[스크린샷 3] 타이틀 타워 해금 현황 &amp; JSON 밸런스 디버그 패널</span>
+                    <span class="font-mono text-neutral-400">IMG 03</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ul class="list-disc list-inside text-sm text-neutral-600 space-y-1.5 leading-6">
+            <li><strong class="text-neutral-900">New Input System &amp; UI Toolkit:</strong> WASD/우클릭 이동·좌클릭 공격, Q/Space/E 스킬 HUD, 자동 전투(AUTO) 및 초보자 튜토리얼 가이드 구현</li>
+            <li><strong class="text-neutral-900">타워·전투 차별화:</strong> 룩(관통 공격)·비숍(연쇄 탄환)·나이트(속사) 타워 건설/강화와 스테이지 클리어 증강 시스템 구현</li>
+            <li><strong class="text-neutral-900">JSON 디버그 밸런스 툴:</strong> 비개발자 팀원과의 협업을 고려해 타이틀 화면에서 타워·적·킹·웨이브 수치를 수정하고 JSON으로 저장/불러오기하는 디버그 창 제작</li>
+            <li><strong class="text-neutral-900">자체 에셋 파이프라인:</strong> 게임 내 캐릭터·타워·이펙트 스프라이트 시트와 카드 UI 프레임을 AI 도구로 규격에 맞춰 제작·적용</li>
+          </ul>
+
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Unity 2D</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">C#</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">New Input System</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">UI Toolkit (UXML/USS)</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">JSON</span>
+          </div>
+        </article>
+
+        <div class="border-t border-neutral-100"></div>
+
+        <!-- Project 02: curael-homepage (미디어 없음) -->
+        <article class="space-y-3">
+          <div class="flex flex-wrap justify-between gap-2 text-xs text-neutral-400 font-mono">
+            <span>02 / Web Frontend · Brand Website</span>
+            <span>큐라엘 실무 프로젝트</span>
+          </div>
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h4 class="text-xl font-bold">CURAEL 공식 홈페이지 구축</h4>
+            <a href="https://github.com/jrlehd/curael-homepage" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1">
+              <span>GitHub</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+          </div>
+          <p class="text-sm text-neutral-600 leading-6">
+            통합 암 케어 브랜드 CURAEL(curael.co.kr)의 공식 웹 프론트엔드 구축 프로젝트입니다.
+            회사 소개, 제품, 연구개발, 열방상담소 및 문의 페이지까지 브랜드 접점을 반응형 웹으로 구현했습니다.
+          </p>
+          <ul class="list-disc list-inside text-sm text-neutral-600 space-y-1.5 leading-6">
+            <li>React(Vite)와 Tailwind CSS 기반 PC/모바일 반응형 UI 및 공통 컴포넌트(Header/Footer/FloatingBanner) 구현</li>
+            <li>Fullpage.js 기반 섹션 스크롤 및 Framer Motion을 활용한 화면 전환 인터랙션 구성</li>
+            <li>SEO 메타데이터 자동 삽입 및 GitHub–Vercel 연동 자동 배포 파이프라인 구축</li>
+          </ul>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">React (Vite)</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Tailwind CSS</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Framer Motion</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Fullpage.js</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Vercel</span>
+          </div>
+        </article>
+
+        <div class="border-t border-neutral-100"></div>
+
+        <!-- Project 03: curael-pipeline (미디어 없음) -->
+        <article class="space-y-3">
+          <div class="flex flex-wrap justify-between gap-2 text-xs text-neutral-400 font-mono">
+            <span>03 / Data Automation · Desktop GUI (EXE)</span>
+            <span>큐라엘 실무 프로젝트</span>
+          </div>
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h4 class="text-xl font-bold">CURAEL 환자 데이터 자동화 파이프라인</h4>
+            <a href="https://github.com/jrlehd/curael-pipeline" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1">
+              <span>GitHub</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+          </div>
+          <p class="text-sm text-neutral-600 leading-6">
+            매주 반복되던 사내 환자 데이터 정제·분석 업무를 클릭 한 번으로 실행할 수 있도록
+            PySide6 기반 GUI 앱과 PyInstaller 단독 실행 파일(EXE)로 통합한 데이터 자동화 시스템입니다.
+          </p>
+          <ul class="list-disc list-inside text-sm text-neutral-600 space-y-1.5 leading-6">
+            <li>암종(태그) 병합 및 최신 주간 RAW 파일 자동 탐색을 통한 마스터 데이터 최신화</li>
+            <li>VIP 스냅샷 생성 및 이전·최신 VIP 비교(신규 진입/이탈 환자 분석) Excel 자동 출력</li>
+            <li>구매 총액·횟수·객단가 기반 Robust Scaling 적용 CRM 점수화 및 약사별 타깃 리스트 3종 추출</li>
+            <li>주간·월간 KPI 자동 집계 및 Python 미설치 환경에서도 실행 가능한 단독 EXE 배포 구성</li>
+          </ul>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Python 3.10+</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">PySide6 (Qt6)</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Pandas / NumPy</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Openpyxl</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">PyInstaller</span>
+          </div>
+        </article>
+
+        <div class="border-t border-neutral-100"></div>
+
+        <!-- Project 04: WanderSeoul (가장 이전 프로젝트 → 하단 배치) -->
+        <article class="space-y-3">
+          <div class="flex flex-wrap justify-between gap-2 text-xs text-neutral-400 font-mono">
+            <span>04 / Team Project · Recommendation Service</span>
+            <span>AI·데이터 분석 교육 과정</span>
+          </div>
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h4 class="text-xl font-bold">WanderSeoul</h4>
+            <a href="https://github.com/wjdengus98/WanderSeoul" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1">
+              <span>GitHub</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+          </div>
+          <p class="text-sm text-neutral-600 leading-6">
+            서울을 방문하는 외국인 관광객을 위한 여행 추천 서비스 팀 프로젝트입니다.
+            외국인 관광객의 실제 요구와 여행 경험을 파악하고 이를 서비스 기획에 반영하는 데 참여했습니다.
+          </p>
+          <ul class="list-disc list-inside text-sm text-neutral-600 space-y-1.5 leading-6">
+            <li>명동을 방문한 외국인 관광객을 대상으로 직접 인터뷰 진행</li>
+            <li>관광객의 선호, 여행 중 불편 사항 및 정보 탐색 방식 조사</li>
+            <li>조사 내용을 바탕으로 외국인 사용자 관점의 여행 추천 서비스 방향 논의</li>
+            <li>교육 과정에서 협업 필터링, 자연어 처리 등 AI·데이터 분석 기법 학습</li>
+          </ul>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">User Research</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Service Planning</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Data Analysis</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Collaborative Filtering 학습</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="grid grid-cols-1 md:grid-cols-12 gap-8 pt-14 pb-14 border-b border-neutral-200">
+      <div class="md:col-span-4 space-y-3">
+        <span class="text-xs text-neutral-400 font-mono">03 / TOOLKIT</span>
+        <h3 class="text-2xl font-extrabold">기술 및 도구</h3>
+        <p class="text-xs sm:text-sm text-neutral-500 leading-relaxed">학습 및 실무에서<br>접한 기술을 구분해 정리했습니다.</p>
+      </div>
+      <div class="md:col-span-8 border-t border-neutral-200 divide-y divide-neutral-200 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-12 py-4 gap-2">
+          <span class="sm:col-span-4 font-semibold">Game Development</span>
+          <span class="sm:col-span-8 text-neutral-600">Unity Framework · C# · UXML · UCSS <span class="text-xs text-neutral-400 block mt-1">현재 교육 과정에서 학습 중</span></span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 py-4 gap-2">
+          <span class="sm:col-span-4 font-semibold">Programming / Web</span>
+          <span class="sm:col-span-8 text-neutral-600">Python · SQL · HTML · CSS · JavaScript 기초 및 웹 구현 경험</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 py-4 gap-2">
+          <span class="sm:col-span-4 font-semibold">Data / GIS</span>
+          <span class="sm:col-span-8 text-neutral-600">SQL 데이터 조회·정리 · 데이터 전처리 · QGIS 시각화 · 데이터 분석</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 py-4 gap-2">
+          <span class="sm:col-span-4 font-semibold">API / Automation</span>
+          <span class="sm:col-span-8 text-neutral-600">Notion API · Google Apps Script · Google Sheets 연동</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 py-4 gap-2">
+          <span class="sm:col-span-4 font-semibold">Tools</span>
+          <span class="sm:col-span-8 text-neutral-600">ChatGPT · Claude · Microsoft Office · QGIS</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 py-4 gap-2">
+          <span class="sm:col-span-4 font-semibold">Collaboration</span>
+          <span class="sm:col-span-8 text-neutral-600">프로젝트 협업 · 문서 및 발표 자료 작성 · 국내외 관계자 커뮤니케이션</span>
+        </div>
+      </div>
+      <p class="md:col-start-5 md:col-span-8 text-xs text-neutral-400 leading-5">
+        ※ 기술 항목은 실제 사용·학습 경험을 기준으로 기재했습니다. 숙련도나 프로젝트별 세부 사용 범위는 지원 직무에 맞춰 추가 조정할 수 있습니다.
+      </p>
+    </section>
+
+    <!-- Education & Activities -->
+    <section id="education" class="grid grid-cols-1 md:grid-cols-12 gap-8 pt-14 pb-10">
+      <div class="md:col-span-4 space-y-3">
+        <span class="text-xs text-neutral-400 font-mono">04 / EDUCATION &amp; ACTIVITIES</span>
+        <h3 class="text-2xl font-extrabold">교육 및 활동</h3>
+        <p class="text-xs sm:text-sm text-neutral-500 leading-relaxed">전공에서 실무로,<br>실무에서 게임 개발로.</p>
+      </div>
+      <div class="md:col-span-8 space-y-8 text-sm">
+        <article class="space-y-1.5">
+          <span class="text-xs font-mono text-neutral-400">2026.09 — 2027.01 (수강 중)</span>
+          <h4 class="font-bold">서울북부기술교육원 · AI 활용 게임 개발 과정</h4>
+          <p class="text-neutral-600 leading-6">
+            Unity 프레임워크를 중심으로 C# 프로그래밍과 UXML, UCSS 활용법을 학습하고 있습니다.
+            AI 도구 활용도 교육 범위에 포함되지만, 주된 학습은 Unity 기반 게임 개발 기술과 구현 과정입니다.
+          </p>
+        </article>
+        <article class="space-y-1.5 border-t border-neutral-100 pt-6">
+          <span class="text-xs font-mono text-neutral-400">기간 확인 필요</span>
+          <h4 class="font-bold">미국 University of Minnesota · Carlson School of Management</h4>
+          <p class="text-neutral-600 leading-6">
+            경영정보시스템(Management Information Systems)을 공부하며 비즈니스와 IT의 융합,
+            데이터베이스, 정보시스템 및 데이터 기반 의사결정에 대한 학습 경험을 쌓았습니다.
+          </p>
+        </article>
+        <article class="space-y-1.5 border-t border-neutral-100 pt-6">
+          <span class="text-xs font-mono text-neutral-400">이전 대학 과정 · 기간 확인 필요</span>
+          <h4 class="font-bold">Angelo State University · International Business</h4>
+          <p class="text-neutral-600 leading-6">
+            국제경영을 공부한 뒤 비즈니스와 IT를 함께 다루고자 경영정보시스템 분야로 학업 방향을 확장했습니다.
+          </p>
+        </article>
+        <article class="space-y-1.5 border-t border-neutral-100 pt-6">
+          <span class="text-xs font-mono text-neutral-400">졸업 후 교육 · 기간 확인 필요</span>
+          <h4 class="font-bold">AI·데이터 분석 교육 과정</h4>
+          <p class="text-neutral-600 leading-6">
+            협업 필터링, 자연어 처리, AI 추천 시스템 관련 분석 기법 등을 학습했습니다.
+            WanderSeoul은 해당 교육 과정에서 진행한 팀 프로젝트이며, 별도의 독립 프로젝트로 중복 기재하지 않았습니다.
+          </p>
+        </article>
+        <article class="space-y-1.5 border-t border-neutral-100 pt-6">
+          <span class="text-xs font-mono text-neutral-400">활동 기간 확인 필요</span>
+          <h4 class="font-bold">KSEA · Korean-American Scientists and Engineers Association</h4>
+          <p class="text-neutral-600 leading-6">
+            행사 및 발표자 관련 활동에 참여하고, 글로벌 기업 관계자들과 AI 산업의 변화와 기술의 미래에 대해 의견을 나눴습니다.
+          </p>
+        </article>
+        <article class="space-y-1.5 border-t border-neutral-100 pt-6">
+          <span class="text-xs font-mono text-neutral-400">활동 기간 확인 필요</span>
+          <h4 class="font-bold">AdWorlds · 마케팅 활동</h4>
+          <p class="text-neutral-600 leading-6">
+            기업별 마케팅 사례를 정기적으로 분석하고 관련 주제에 대해 의견을 나누며 소비자와 시장을 바라보는 관점을 넓혔습니다.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="border-t border-neutral-200 pt-8 mt-4">
+      <p class="text-xs text-neutral-400 leading-5">
+        이 페이지는 현재까지 공유된 경력과 프로젝트 정보를 바탕으로 구성한 포트폴리오입니다.
+        '기간 확인 필요'로 표시된 항목은 정확한 시작·종료 월을 확인한 뒤 업데이트하면 됩니다.
+      </p>
+    </section>
+  </main>
+
+  <footer class="border-t border-neutral-200 py-8 text-center text-xs text-neutral-400">
+    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span>© 2026 정기동 (Jung Gidong)</span>
+      <div class="flex items-center space-x-4">
+        <a href="mailto:kantjgd@gmail.com" class="hover:text-neutral-700">Email</a>
+        <span>/</span>
+        <a href="https://github.com/jrlehd" target="_blank" rel="noopener noreferrer" class="hover:text-neutral-700">GitHub</a>
+        <span>/</span>
+        <a href="#" class="hover:text-neutral-700">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 1. 미디어 슬라이더 & 비디오 토글
+    const sliderTrack = document.getElementById('sliderTrack');
+    const slideCounter = document.getElementById('slideCounter');
+    const totalSlides = 4;
+    let currentSlide = 0;
+
+    const video = document.getElementById('slideVideo');
+    const videoBtn = document.getElementById('videoToggleBtn');
+    const videoStatusText = document.getElementById('videoStatusText');
+
+    function updateSlide() {
+      sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+      slideCounter.innerText = `${currentSlide + 1} / ${totalSlides}`;
+
+      if (currentSlide !== 0 && video && !video.paused) {
+        video.pause();
+        videoStatusText.innerText = '동영상 재생';
+      }
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      updateSlide();
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      updateSlide();
+    });
+
+    if (videoBtn && video) {
+      videoBtn.addEventListener('click', () => {
+        if (video.paused) {
+          video.play();
+          videoStatusText.innerText = '일시정지';
+        } else {
+          video.pause();
+          videoStatusText.innerText = '동영상 재생';
         }
-        window.addEventListener('beforeunload', () => {
-            window.scrollTo(0, 0);
-        });
+      });
+    }
 
-        // 1. 미디어 슬라이더 로직
-        const sliderTrack = document.getElementById('sliderTrack');
-        const slideCounter = document.getElementById('slideCounter');
-        const totalSlides = 4;
-        let currentSlide = 0;
-
-        const video = document.getElementById('slideVideo');
-        const videoBtn = document.getElementById('videoToggleBtn');
-        const videoStatusText = document.getElementById('videoStatusText');
-
-        function updateSlide() {
-            sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
-            slideCounter.innerText = `${currentSlide + 1} / ${totalSlides}`;
-
-            if (currentSlide !== 0 && !video.paused) {
-                video.pause();
-                videoStatusText.innerText = "동영상 재생";
-            }
+    // 2. 스크롤 네비게이션 동기화
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('main section[id]');
+    function highlightNavOnScroll() {
+      const pos = window.scrollY + 110;
+      let current = '';
+      sections.forEach(section => {
+        if (pos >= section.offsetTop && pos < section.offsetTop + section.offsetHeight) {
+          current = section.id;
         }
-
-        document.getElementById('nextBtn').addEventListener('click', () => {
-            currentSlide = (currentSlide + 1) % totalSlides;
-            updateSlide();
-        });
-
-        document.getElementById('prevBtn').addEventListener('click', () => {
-            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
-            updateSlide();
-        });
-
-        if (videoBtn && video) {
-            videoBtn.addEventListener('click', () => {
-                if (video.paused) {
-                    video.play();
-                    videoStatusText.innerText = "일시정지";
-                } else {
-                    video.pause();
-                    videoStatusText.innerText = "동영상 재생";
-                }
-            });
-        }
-
-        // 2. 복사 기능
-        function showNotification(msg) {
-            const noti = document.getElementById('copyNotification');
-            noti.innerText = msg;
-            noti.classList.remove('opacity-0');
-            noti.classList.add('opacity-100');
-            setTimeout(() => {
-                noti.classList.remove('opacity-100');
-                noti.classList.add('opacity-0');
-            }, 2000);
-        }
-
-        function copyText(elementId, label) {
-            const val = document.getElementById(elementId).innerText.trim();
-            const temp = document.createElement("input");
-            temp.value = val;
-            document.body.appendChild(temp);
-            temp.select();
-            try {
-                document.execCommand('copy');
-                showNotification(`${label}가 클립보드에 복사되었습니다.`);
-            } catch (e) {
-                console.error(e);
-            } finally {
-                document.body.removeChild(temp);
-            }
-        }
-
-        // 3. 스크롤 네비게이션 동기화 (ScrollSpy)
-        const navLinks = document.querySelectorAll('.nav-link');
-        const sections = document.querySelectorAll('section[id]');
-
-        function highlightNavOnScroll() {
-            const scrollPos = window.scrollY + 100;
-            let currentSectionId = '';
-
-            if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 50) {
-                currentSectionId = 'education';
-            } else {
-                sections.forEach(sec => {
-                    const top = sec.offsetTop;
-                    const height = sec.offsetHeight;
-                    if (scrollPos >= top && scrollPos < top + height) {
-                        currentSectionId = sec.getAttribute('id');
-                    }
-                });
-            }
-
-            navLinks.forEach(link => {
-                const target = link.getAttribute('data-target');
-                if (target === currentSectionId) {
-                    link.className = "nav-link text-neutral-950 font-bold border-b-2 border-neutral-950 transition-colors py-1 inline-block";
-                } else {
-                    link.className = "nav-link text-neutral-500 hover:text-neutral-950 font-medium border-b-2 border-transparent transition-colors py-1 inline-block";
-                }
-            });
-        }
-
-        window.addEventListener('scroll', highlightNavOnScroll);
-        window.addEventListener('load', () => {
-            window.scrollTo(0, 0);
-            highlightNavOnScroll();
-        });
-    </script>
+      });
+      navLinks.forEach(link => {
+        const active = link.dataset.target === current;
+        link.className = active
+          ? 'nav-link text-neutral-950 font-bold border-b-2 border-neutral-950 pb-1'
+          : 'nav-link text-neutral-500 hover:text-neutral-950 pb-1';
+      });
+    }
+    window.addEventListener('scroll', highlightNavOnScroll);
+    window.addEventListener('load', highlightNavOnScroll);
+  </script>
 </body>
 </html>
