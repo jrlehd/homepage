@@ -85,7 +85,8 @@
         <a href="#experience" class="nav-link text-neutral-500 hover:text-neutral-950 pb-1" data-target="experience">경력</a>
         <a href="#project" class="nav-link text-neutral-500 hover:text-neutral-950 pb-1" data-target="project">프로젝트</a>
         <a href="#skills" class="nav-link text-neutral-500 hover:text-neutral-950 pb-1" data-target="skills">기술</a>
-        <a href="#education" class="nav-link text-neutral-500 hover:text-neutral-950 pb-1" data-target="education">교육 및 활동</a>
+        <a href="#education" class="nav-link text-neutral-500 hover:text-neutral-950 pb-1" data-target="education">학력</a>
+        <a href="#activities" class="nav-link text-neutral-500 hover:text-neutral-950 pb-1" data-target="activities">교육 및 활동</a>
       </div>
     </nav>
 
@@ -298,21 +299,37 @@
 
         <div class="border-t border-neutral-100"></div>
 
-        <!-- Project 02: curael-homepage (미디어 없음) -->
-        <article class="space-y-3">
+        <!-- Project 02: curael-homepage -->
+        <article class="space-y-4">
           <div class="flex flex-wrap justify-between gap-2 text-xs text-neutral-400 font-mono">
             <span>02 / Web Frontend · Brand Website</span>
             <span>큐라엘 실무 프로젝트</span>
           </div>
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <h4 class="text-xl font-bold">CURAEL 공식 홈페이지 구축</h4>
-            <a href="https://github.com/jrlehd/curael-homepage" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1">
-              <span>GitHub</span>
-              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            <div class="flex items-center gap-3">
+              <a href="https://www.curael.co.kr/" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1">
+                <span>Website</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+              <span class="text-neutral-300 text-xs">|</span>
+              <a href="https://github.com/jrlehd/curael-homepage" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1">
+                <span>GitHub</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-media-box border border-neutral-200 bg-neutral-100 overflow-hidden">
+            <a href="https://www.curael.co.kr/" target="_blank" rel="noopener noreferrer" class="block">
+              <img src="./assets/curael-homepage.png" alt="CURAEL 공식 홈페이지 대표 이미지" class="w-full h-auto max-h-80 object-cover object-top" onerror="this.closest('.project-media-box').style.display='none'" />
             </a>
+            <div class="bg-neutral-950 px-3 py-2 text-xs text-neutral-300 border-t border-neutral-800 flex justify-between items-center">
+              <span>CURAEL 공식 홈페이지 (curael.co.kr)</span>
+              <span class="font-mono text-neutral-400">WEB</span>
+            </div>
           </div>
           <p class="text-sm text-neutral-600 leading-6">
-            통합 암 케어 브랜드 CURAEL(curael.co.kr)의 공식 웹 프론트엔드 구축 프로젝트입니다.
+            통합 암 케어 브랜드 <a href="https://www.curael.co.kr/" target="_blank" rel="noopener noreferrer" class="underline hover:text-neutral-950">CURAEL(curael.co.kr)</a>의 공식 웹 프론트엔드 구축 프로젝트입니다.
             회사 소개, 제품, 연구개발, 열방상담소 및 문의 페이지까지 브랜드 접점을 반응형 웹으로 구현했습니다.
           </p>
           <ul class="list-disc list-inside text-sm text-neutral-600 space-y-1.5 leading-6">
@@ -331,8 +348,8 @@
 
         <div class="border-t border-neutral-100"></div>
 
-        <!-- Project 03: curael-pipeline (미디어 없음) -->
-        <article class="space-y-3">
+        <!-- Project 03: curael-pipeline -->
+        <article class="space-y-4">
           <div class="flex flex-wrap justify-between gap-2 text-xs text-neutral-400 font-mono">
             <span>03 / Data Automation · Desktop GUI (EXE)</span>
             <span>큐라엘 실무 프로젝트</span>
@@ -343,6 +360,13 @@
               <span>GitHub</span>
               <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
             </a>
+          </div>
+          <div class="project-media-box border border-neutral-200 bg-neutral-100 overflow-hidden">
+            <img src="./assets/curael-pipeline.png" alt="CURAEL 환자 데이터 자동화 파이프라인 실행 화면" class="w-full h-auto max-h-96 object-contain bg-neutral-950" onerror="this.closest('.project-media-box').style.display='none'" />
+            <div class="bg-neutral-950 px-3 py-2 text-xs text-neutral-300 border-t border-neutral-800 flex justify-between items-center">
+              <span>PySide6 GUI 실행 화면</span>
+              <span class="font-mono text-neutral-400">GUI / EXE</span>
+            </div>
           </div>
           <p class="text-sm text-neutral-600 leading-6">
             매주 반복되던 사내 환자 데이터 정제·분석 업무를 클릭 한 번으로 실행할 수 있도록
@@ -392,7 +416,7 @@
             <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">User Research</span>
             <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Service Planning</span>
             <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Data Analysis</span>
-            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Collaborative Filtering 학습</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Collaborative Filtering</span>
           </div>
         </article>
       </div>
@@ -412,7 +436,7 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-12 py-4 gap-2">
           <span class="sm:col-span-4 font-semibold">Programming / Web</span>
-          <span class="sm:col-span-8 text-neutral-600">Python · SQL · HTML · CSS · JavaScript 기초 및 웹 구현 경험</span>
+          <span class="sm:col-span-8 text-neutral-600">Python · SQL · HTML · CSS · JavaScript</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-12 py-4 gap-2">
           <span class="sm:col-span-4 font-semibold">Data / GIS</span>
@@ -431,40 +455,40 @@
           <span class="sm:col-span-8 text-neutral-600">프로젝트 협업 · 문서 및 발표 자료 작성 · 국내외 관계자 커뮤니케이션</span>
         </div>
       </div>
-      <p class="md:col-start-5 md:col-span-8 text-xs text-neutral-400 leading-5">
-        ※ 기술 항목은 실제 사용·학습 경험을 기준으로 기재했습니다. 숙련도나 프로젝트별 세부 사용 범위는 지원 직무에 맞춰 추가 조정할 수 있습니다.
-      </p>
     </section>
 
-    <!-- Education & Activities -->
-    <section id="education" class="grid grid-cols-1 md:grid-cols-12 gap-8 pt-14 pb-10">
+    <!-- Education -->
+    <section id="education" class="grid grid-cols-1 md:grid-cols-12 gap-8 pt-14 pb-14 border-b border-neutral-200">
       <div class="md:col-span-4 space-y-3">
-        <span class="text-xs text-neutral-400 font-mono">04 / EDUCATION &amp; ACTIVITIES</span>
+        <span class="text-xs text-neutral-400 font-mono">04 / EDUCATION</span>
+        <h3 class="text-2xl font-extrabold">학력</h3>
+      </div>
+      <div class="md:col-span-8 space-y-6 text-sm">
+        <article class="space-y-1">
+          <span class="text-xs font-mono text-neutral-400">2022.09 — 2024.05</span>
+          <h4 class="font-bold">University of Minnesota · Carlson School of Management</h4>
+          <p class="text-neutral-600">경영정보시스템 (Management Information Systems) 전공</p>
+        </article>
+        <article class="space-y-1 border-t border-neutral-100 pt-5">
+          <span class="text-xs font-mono text-neutral-400">2016.09 — 2022.05</span>
+          <h4 class="font-bold">Angelo State University</h4>
+          <p class="text-neutral-600">국제경영 (International Business) 전공</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Training & Activities -->
+    <section id="activities" class="grid grid-cols-1 md:grid-cols-12 gap-8 pt-14 pb-10">
+      <div class="md:col-span-4 space-y-3">
+        <span class="text-xs text-neutral-400 font-mono">05 / TRAINING &amp; ACTIVITIES</span>
         <h3 class="text-2xl font-extrabold">교육 및 활동</h3>
-        <p class="text-xs sm:text-sm text-neutral-500 leading-relaxed">전공에서 실무로,<br>실무에서 게임 개발로.</p>
       </div>
       <div class="md:col-span-8 space-y-8 text-sm">
         <article class="space-y-1.5">
           <span class="text-xs font-mono text-neutral-400">2026.09 — 2027.01 (수강 중)</span>
           <h4 class="font-bold">서울북부기술교육원 · AI 활용 게임 개발 과정</h4>
           <p class="text-neutral-600 leading-6">
-            Unity 프레임워크를 중심으로 C# 프로그래밍과 UXML, UCSS 활용법을 학습하고 있습니다.
-            AI 도구 활용도 교육 범위에 포함되지만, 주된 학습은 Unity 기반 게임 개발 기술과 구현 과정입니다.
-          </p>
-        </article>
-        <article class="space-y-1.5 border-t border-neutral-100 pt-6">
-          <span class="text-xs font-mono text-neutral-400">2022.09 — 2024.05</span>
-          <h4 class="font-bold">미국 University of Minnesota · Carlson School of Management</h4>
-          <p class="text-neutral-600 leading-6">
-            경영정보시스템(Management Information Systems)을 공부하며 비즈니스와 IT의 융합,
-            데이터베이스, 정보시스템 및 데이터 기반 의사결정에 대한 학습 경험을 쌓았습니다.
-          </p>
-        </article>
-        <article class="space-y-1.5 border-t border-neutral-100 pt-6">
-          <span class="text-xs font-mono text-neutral-400">2016.09 — 2022.05</span>
-          <h4 class="font-bold">Angelo State University · International Business</h4>
-          <p class="text-neutral-600 leading-6">
-            국제경영을 공부한 뒤 비즈니스와 IT를 함께 다루고자 경영정보시스템 분야로 학업 방향을 확장했습니다.
+            Unity 프레임워크를 중심으로 C# 프로그래밍과 UXML, UCSS를 활용한 UI 구현 및 게임 개발 과정을 학습하고 있습니다.
           </p>
         </article>
         <article class="space-y-1.5 border-t border-neutral-100 pt-6">
@@ -472,7 +496,6 @@
           <h4 class="font-bold">AI·데이터 분석 교육 과정</h4>
           <p class="text-neutral-600 leading-6">
             협업 필터링, 자연어 처리, AI 추천 시스템 관련 분석 기법 등을 학습했습니다.
-            WanderSeoul은 해당 교육 과정에서 진행한 팀 프로젝트이며, 별도의 독립 프로젝트로 중복 기재하지 않았습니다.
           </p>
         </article>
         <article class="space-y-1.5 border-t border-neutral-100 pt-6">
