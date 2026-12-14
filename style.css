@@ -24,8 +24,8 @@ h1, h2, h3, h4 {
 
 main section p,
 main section li {
-  text-align: left;
-  text-wrap: pretty;
+  text-align: justify;
+  text-justify: inter-character;
 }
 
 /* 모바일 (767px 이하) */
