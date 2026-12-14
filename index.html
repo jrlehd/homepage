@@ -183,13 +183,13 @@
         <!-- Project 01: Chess Tower Defense : King's Counterattack (최상단 배치 + 미디어 슬라이더) -->
         <article class="space-y-5">
           <div class="space-y-2">
-            <div class="flex flex-wrap justify-between gap-2 text-xs text-neutral-400 font-mono">
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1 text-xs text-neutral-400 font-mono">
               <span>01 / Game Development · Unity 2D</span>
               <span>서울북부기술교육원 과정 · 1인 개발</span>
             </div>
-            <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5">
               <h4 class="text-xl font-bold text-neutral-950">Chess Tower Defense : King's Counterattack</h4>
-              <a href="https://github.com/jrlehd/PortTower" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1">
+              <a href="https://github.com/jrlehd/PortTower" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1 self-start sm:self-auto">
                 <span>GitHub</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </a>
@@ -201,12 +201,12 @@
 
           <!-- 미디어 슬라이더 (25초 시연 영상 1개 + 스크린샷 3장) -->
           <div class="space-y-2">
-            <div class="flex items-center justify-between text-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
               <span class="text-neutral-500">인게임 시연 미디어 (25초 플레이 영상 및 스크린샷)</span>
-              <div class="flex items-center space-x-2 no-print">
-                <button id="prevBtn" class="px-2.5 py-1 border border-neutral-300 hover:border-neutral-900 text-neutral-700 hover:text-neutral-950 transition">이전</button>
-                <span id="slideCounter" class="px-1 text-neutral-500 font-mono text-xs">1 / 4</span>
-                <button id="nextBtn" class="px-2.5 py-1 border border-neutral-300 hover:border-neutral-900 text-neutral-700 hover:text-neutral-950 transition">다음</button>
+              <div class="flex items-center gap-2 shrink-0 no-print">
+                <button id="prevBtn" class="px-2.5 py-1 border border-neutral-300 hover:border-neutral-900 text-neutral-700 hover:text-neutral-950 transition whitespace-nowrap">이전</button>
+                <span id="slideCounter" class="px-1 text-neutral-500 font-mono text-xs whitespace-nowrap">1 / 4</span>
+                <button id="nextBtn" class="px-2.5 py-1 border border-neutral-300 hover:border-neutral-900 text-neutral-700 hover:text-neutral-950 transition whitespace-nowrap">다음</button>
               </div>
             </div>
 
@@ -289,22 +289,24 @@
 
         <!-- Project 02: curael-homepage -->
         <article class="space-y-4">
-          <div class="flex flex-wrap justify-between gap-2 text-xs text-neutral-400 font-mono">
-            <span>02 / Web Frontend · Brand Website</span>
-            <span>큐라엘 실무 프로젝트</span>
-          </div>
-          <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 class="text-xl font-bold">CURAEL 공식 홈페이지 구축</h4>
-            <div class="flex items-center gap-3">
-              <a href="https://www.curael.co.kr/" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1">
-                <span>Website</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-              <span class="text-neutral-300 text-xs">|</span>
-              <a href="https://github.com/jrlehd/curael-homepage" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1">
-                <span>GitHub</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
+          <div class="space-y-2">
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1 text-xs text-neutral-400 font-mono">
+              <span>02 / Web Frontend · Brand Website</span>
+              <span>큐라엘 실무 프로젝트</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5">
+              <h4 class="text-xl font-bold">CURAEL 공식 홈페이지 구축</h4>
+              <div class="flex items-center gap-3 self-start sm:self-auto">
+                <a href="https://www.curael.co.kr/" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1">
+                  <span>Website</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+                <span class="text-neutral-300 text-xs">|</span>
+                <a href="https://github.com/jrlehd/curael-homepage" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1">
+                  <span>GitHub</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+              </div>
             </div>
           </div>
           <div class="project-media-box border border-neutral-200 bg-neutral-100 overflow-hidden">
@@ -337,16 +339,18 @@
 
         <!-- Project 03: curael-pipeline -->
         <article class="space-y-4">
-          <div class="flex flex-wrap justify-between gap-2 text-xs text-neutral-400 font-mono">
-            <span>03 / Data Automation · Desktop GUI (EXE)</span>
-            <span>큐라엘 실무 프로젝트</span>
-          </div>
-          <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 class="text-xl font-bold">CURAEL 환자 데이터 자동화 파이프라인</h4>
-            <a href="https://github.com/jrlehd/curael-pipeline" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1">
-              <span>GitHub</span>
-              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-            </a>
+          <div class="space-y-2">
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1 text-xs text-neutral-400 font-mono">
+              <span>03 / Data Automation · Desktop GUI (EXE)</span>
+              <span>큐라엘 실무 프로젝트</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5">
+              <h4 class="text-xl font-bold">CURAEL 환자 데이터 자동화 파이프라인</h4>
+              <a href="https://github.com/jrlehd/curael-pipeline" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1 self-start sm:self-auto">
+                <span>GitHub</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
           </div>
           <div class="project-media-box border border-neutral-200 bg-neutral-100 overflow-hidden">
             <img src="./assets/curael-pipeline.png" alt="CURAEL 환자 데이터 자동화 파이프라인 실행 화면" class="w-full h-auto max-h-96 object-contain bg-neutral-950" onerror="this.closest('.project-media-box').style.display='none'" />
@@ -376,22 +380,24 @@
 
         <!-- Project 04: WanderSeoul (가장 이전 프로젝트 → 하단 배치) -->
         <article class="space-y-4">
-          <div class="flex flex-wrap justify-between gap-2 text-xs text-neutral-400 font-mono">
-            <span>04 / Team Project · Recommendation Service</span>
-            <span>AI·데이터 분석 교육 과정</span>
-          </div>
-          <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 class="text-xl font-bold">WanderSeoul</h4>
-            <div class="flex items-center gap-3">
-              <a href="./assets/wanderseoul-presentation.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1">
-                <span>발표자료 PDF</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-              <span class="text-neutral-300 text-xs">|</span>
-              <a href="https://github.com/wjdengus98/WanderSeoul" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1">
-                <span>GitHub</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
+          <div class="space-y-2">
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1 text-xs text-neutral-400 font-mono">
+              <span>04 / Team Project · Recommendation Service</span>
+              <span>AI·데이터 분석 교육 과정</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5">
+              <h4 class="text-xl font-bold">WanderSeoul</h4>
+              <div class="flex items-center gap-3 self-start sm:self-auto">
+                <a href="./assets/wanderseoul-presentation.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1">
+                  <span>발표자료 PDF</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+                <span class="text-neutral-300 text-xs">|</span>
+                <a href="https://github.com/wjdengus98/WanderSeoul" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1">
+                  <span>GitHub</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+              </div>
             </div>
           </div>
           <div class="project-media-box border border-neutral-200 bg-neutral-100 overflow-hidden">
